@@ -48,22 +48,20 @@ final class FrankenPhpWorkerSafetyTest extends TestCase
             self::fail(sprintf('%s must not declare static properties for worker safety; found $%s.', $class, $property->getName()));
         }
 
-        $checked = 0;
+        $mutable = [];
         foreach ($reflection->getProperties() as $property) {
             if ($property->isStatic() || $property->getDeclaringClass()->getName() !== $class) {
                 continue;
             }
-            ++$checked;
-            self::assertTrue(
-                $property->isReadOnly(),
-                sprintf('%s::$%s must be readonly (or absent) so FrankenPHP workers without kernel reset cannot leak request state.', $class, $property->getName()),
-            );
+            if (!$property->isReadOnly()) {
+                $mutable[] = $property->getName();
+            }
         }
 
-        self::assertGreaterThanOrEqual(
-            0,
-            $checked,
-            sprintf('%s was inspected for mutable instance state.', $class),
+        self::assertSame(
+            [],
+            $mutable,
+            sprintf('%s must have only readonly (or no) instance properties so FrankenPHP workers without kernel reset cannot leak request state.', $class),
         );
     }
 }
