@@ -3,7 +3,9 @@
 ## Table of contents
 
 - [Form type](#form-type)
+  - [Upload and suggestion hooks (1.6)](#upload-and-suggestion-hooks-16)
 - [Frontend script](#frontend-script)
+  - [Optional global API](#optional-global-api)
 - [Toolbar and variants](#toolbar-and-variants)
 - [Examples hub parity](#examples-hub-parity)
 - [Overriding templates (REQ-TWIG-001)](#overriding-templates-req-twig-001)
